@@ -1,0 +1,78 @@
+{
+  "seo": {
+    "title": "Lieke Petter · Trouwambtenaar (BABS) en ceremoniespreker in Utrecht en heel Nederland",
+    "description": "Lieke Petter is trouwambtenaar (BABS), ceremoniespreker en dagvoorzitter, vanuit Utrecht in heel Nederland. Persoonlijke huwelijksceremonies, vrije ceremonies en events met liefde, een lach en een traan.",
+    "share_description": "Persoonlijke huwelijksceremonies, vrije ceremonies en dagvoorzitterschap."
+  },
+  "hero": {
+    "script": "liefs, Lieke",
+    "title_before": "Voor de mooiste",
+    "title_highlight": "ja",
+    "title_after": "van jullie leven",
+    "intro": "Trouwambtenaar, ceremoniespreker en dagvoorzitter. Ik vertel jullie verhaal met liefde, een lach en een traan. Vanuit Utrecht, door heel Nederland.",
+    "button_primary": "Plan een kennismaking",
+    "button_secondary": "Wat ik doe",
+    "photo": "/img/lieke-ceremonie.webp",
+    "photo_alt": "Lieke tijdens een ceremonie"
+  },
+  "services": {
+    "script": "wat ik doe",
+    "title": "Voor elk bijzonder moment",
+    "items": [
+      {
+        "title": "Trouwambtenaar",
+        "text": "Als buitengewoon ambtenaar van de burgerlijke stand (BABS) sluit ik jullie huwelijk of partnerschap. Officieel én persoonlijk, op jullie favoriete plek."
+      },
+      {
+        "title": "Ceremoniespreker",
+        "text": "Een vrije ceremonie, helemaal zoals jullie het willen. Voor een symbolisch huwelijk, het vernieuwen van jullie gelofte of een ander moment om te vieren."
+      },
+      {
+        "title": "Dagvoorzitter",
+        "text": "Ik leid congressen, events en bijeenkomsten. Met een goed oog voor de tijd, de juiste vragen en een fijne sfeer in de zaal."
+      }
+    ]
+  },
+  "about": {
+    "script": "over mij",
+    "title": "Hoi, ik ben Lieke",
+    "text": "Ik hou van mensen en hun verhalen. Van de blik vlak voor het jawoord en van een zaal die even helemaal stil wordt. Die momenten begeleid ik met aandacht en een flinke dosis humor.\n\nIk woon in Utrecht en sta door heel Nederland voor jullie klaar. Of het nu gaat om jullie huwelijk, een vrije ceremonie of een congres: ik bereid me goed voor, zodat jij op de dag zelf alleen maar hoeft te genieten.",
+    "photo": "/img/lieke-portret.webp",
+    "photo_alt": "Portret van Lieke Petter"
+  },
+  "steps": {
+    "script": "zo werkt het",
+    "title": "Van kennismaking tot jawoord",
+    "items": [
+      { "title": "Kennismaken", "text": "Koffie of een belletje. Vrijblijvend, zodat we zien of het klikt." },
+      { "title": "Jullie verhaal", "text": "Hoe het begon, wat jullie bijzonder maakt en wat je wilt voelen." },
+      { "title": "Op maat geschreven", "text": "Een ceremonie die echt over jullie gaat. Jullie lezen mee." },
+      { "title": "De grote dag", "text": "Ik ben ruim op tijd, stem af met de locatie en jullie genieten." }
+    ]
+  },
+  "reviews": {
+    "script": "lieve woorden",
+    "title": "Wat bruidsparen zeggen",
+    "items": []
+  },
+  "instagram": {
+    "script": "kijk even mee",
+    "title": "Volg mij op Instagram",
+    "handle": "liefslieke.trouwt"
+  },
+  "contact": {
+    "script": "zeg maar hoi",
+    "title": "Laten we kennismaken",
+    "intro": "Vertel me over jullie plannen of je event. Ik reageer binnen twee werkdagen.",
+    "email": "liekepetter1@gmail.com",
+    "phone": "06 38 76 42 83",
+    "whatsapp_button": "Stuur een WhatsApp",
+    "form_options": ["Trouwambtenaar", "Ceremoniespreker", "Dagvoorzitter", "Iets anders"],
+    "thanks_title": "dank je wel!",
+    "thanks_text": "Je bericht is verstuurd. Ik neem snel contact met je op."
+  },
+  "footer": {
+    "name": "Lieke Petter",
+    "instagram_extra": "liekepetter"
+  }
+}
