@@ -146,13 +146,17 @@ ${ct.phone ? `<a class="hs" href="https://wa.me/${intlPhone(ct.phone)}" target="
 <label style="${S.label}">Datum (als je die weet)<input name="datum" type="date" style="${S.input}"></label>
 </div>
 <label style="${S.label}">Bericht<textarea name="bericht" rows="4" style="${S.input};resize:vertical"></textarea></label>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px"><button class="hb" type="submit" style="padding:15px 28px;border-radius:999px;background:#4E2631;color:#FBF1EC;border:0;font:inherit;font-weight:600;cursor:pointer">Verstuur</button><span id="formerror" hidden style="font-size:14px;color:#B4566A">Versturen lukte niet. Mail of WhatsApp me gerust direct.</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px"><button class="hb" type="submit" style="padding:15px 28px;border-radius:999px;background:#4E2631;color:#FBF1EC;border:0;font:inherit;font-weight:600;cursor:pointer">Verstuur</button><span id="formerror" hidden role="alert" style="flex-basis:100%;font-size:15px;color:#4E2631;background:#F3DDD6;border-radius:14px;padding:12px 16px">Oeps, versturen lukte niet. Probeer het nog eens, of mail of WhatsApp me gerust direct.</span></div>
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 </form>
-<div id="formsent" hidden style="text-align:center;padding:32px 0">
-<p style="margin:0;font-family:'Pinyon Script',cursive;font-size:48px;line-height:1.1;color:#B4566A">${esc(ct.thanks_title)}</p>
-<p style="margin:8px 0 20px;color:#6E4651">${esc(ct.thanks_text)}</p>
-<button id="formreset" type="button" style="padding:0;background:none;border:0;font:inherit;font-weight:600;color:#B4566A;text-decoration:underline;cursor:pointer">Nog een bericht sturen</button>
+<div id="formsent" hidden tabindex="-1" role="status" aria-live="polite" style="text-align:center;padding:clamp(24px,4cqw,48px) 0;outline:none">
+<div class="sent-icon" aria-hidden="true" style="width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#F3DDD6;display:flex;align-items:center;justify-content:center">
+<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#B4566A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="sent-check" d="M5 12.5l4.2 4.2L19 7"/></svg>
+</div>
+<p style="margin:0;font-family:'Pinyon Script',cursive;font-size:clamp(44px,5cqw,60px);line-height:1.1;color:#B4566A">${esc(ct.thanks_title)}</p>
+<p style="margin:10px auto 6px;max-width:32ch;font-family:'DM Serif Display',serif;font-size:24px;line-height:1.25;color:#4E2631">${esc(ct.thanks_text)}</p>
+<p style="margin:0 auto 26px;max-width:36ch;font-size:15px;color:#6E4651">Hou ook je spammap even in de gaten voor mijn antwoord.</p>
+<button id="formreset" type="button" class="hl" style="padding:12px 22px;border-radius:999px;border:1px solid #4E2631;background:none;color:#4E2631;font:inherit;font-weight:600;cursor:pointer">Nog een bericht sturen</button>
 </div>
 </div>
 </div>
@@ -182,12 +186,16 @@ if (reviews.length) ld.review = reviews.map(r => ({ '@type': 'Review', reviewBod
 
 const js = `<script>
 (function(){var f=document.getElementById('contactform'),s=document.getElementById('formsent'),e=document.getElementById('formerror');
+function show(el){el.hidden=false;var r=el.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight){el.scrollIntoView({behavior:'smooth',block:'center'});}try{el.focus({preventScroll:true});}catch(x){}}
 f.addEventListener('submit',async function(ev){ev.preventDefault();var b=f.querySelector('button[type=submit]');var d=Object.fromEntries(new FormData(f));
 if(d._honey)return;delete d._honey;d._subject='Nieuw bericht via de website: '+(d.dienst||'');d._template='table';
-b.disabled=true;b.textContent='Versturen…';e.hidden=true;
+b.disabled=true;b.style.opacity='.7';b.textContent='Versturen…';e.hidden=true;
 try{var r=await fetch('https://formsubmit.co/ajax/'+f.dataset.email,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
-if(!r.ok)throw 0;f.reset();f.hidden=true;s.hidden=false;}catch(x){e.hidden=false;}b.disabled=false;b.textContent='Verstuur';});
-document.getElementById('formreset').addEventListener('click',function(){s.hidden=true;f.hidden=false;});})();
+var j={};try{j=await r.json();}catch(x){}
+if(!r.ok||String(j.success)==='false')throw 0;
+f.reset();f.hidden=true;s.classList.remove('play');void s.offsetWidth;s.classList.add('play');show(s);}catch(x){show(e);}
+b.disabled=false;b.style.opacity='';b.textContent='Verstuur';});
+document.getElementById('formreset').addEventListener('click',function(){s.hidden=true;f.hidden=false;f.querySelector('input').focus();});})();
 </script>`;
 
 const fonts = fs.readFileSync(path.join(ROOT, 'src/fonts.css'), 'utf8');
@@ -216,7 +224,7 @@ const html = `<!DOCTYPE html>
 <link rel="preload" href="${esc(img(h.photo))}" as="image">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <style>${fonts}</style>
-<style>*{box-sizing:border-box}body{margin:0}a{color:inherit}img{max-width:100%}html{scroll-behavior:smooth}[hidden]{display:none!important}.hc:hover{color:#B4566A!important}.hb:hover{background:#B4566A!important}.hl:hover{background:#F3DDD6!important}.hs:hover{background:#FBF1EC!important}</style>
+<style>*{box-sizing:border-box}body{margin:0}a{color:inherit}img{max-width:100%}html{scroll-behavior:smooth}[hidden]{display:none!important}.hc:hover{color:#B4566A!important}.hb:hover{background:#B4566A!important}.hl:hover{background:#F3DDD6!important}.hs:hover{background:#FBF1EC!important}#formsent.play{animation:sentIn .5s ease both}#formsent.play .sent-icon{animation:pop .5s .1s cubic-bezier(.3,1.6,.5,1) both}#formsent.play .sent-check{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .5s .35s ease forwards}@keyframes sentIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}@keyframes draw{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){#formsent.play,#formsent.play .sent-icon,#formsent.play .sent-check{animation:none;stroke-dashoffset:0}}</style>
 </head>
 <body>
 <main>
