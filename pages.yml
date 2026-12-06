@@ -1,0 +1,123 @@
+media:
+  input: public/img
+  output: /img
+
+content:
+  - name: website
+    label: Website liefs, Lieke
+    type: file
+    path: content/site.json
+    fields:
+      - name: hero
+        label: Bovenaan (eerste scherm)
+        type: object
+        fields:
+          - { name: script, label: Sierlijke regel, type: string }
+          - { name: title_before, label: Grote titel (begin), type: string }
+          - { name: title_highlight, label: Grote titel (schuin woord), type: string, description: "Bijv. 'ja'. Laat leeg als je geen schuin woord wilt." }
+          - { name: title_after, label: Grote titel (einde), type: string }
+          - { name: intro, label: Introtekst, type: text }
+          - { name: button_primary, label: Knop 1, type: string }
+          - { name: button_secondary, label: Knop 2, type: string }
+          - { name: photo, label: Foto, type: image, description: "Staande foto werkt het best." }
+          - { name: photo_alt, label: Omschrijving foto (voor Google en slechtzienden), type: string }
+
+      - name: services
+        label: Diensten
+        type: object
+        fields:
+          - { name: script, label: Sierlijke regel, type: string }
+          - { name: title, label: Titel, type: string }
+          - name: items
+            label: Diensten
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: Naam dienst, type: string }
+              - { name: text, label: Omschrijving, type: text }
+
+      - name: about
+        label: Over mij
+        type: object
+        fields:
+          - { name: script, label: Sierlijke regel, type: string }
+          - { name: title, label: Titel, type: string }
+          - { name: text, label: Tekst, type: text, description: "Een witregel (twee keer Enter) maakt een nieuwe alinea." }
+          - { name: photo, label: Foto, type: image, description: "Wordt rond bijgesneden; gezicht in het midden." }
+          - { name: photo_alt, label: Omschrijving foto, type: string }
+
+      - name: steps
+        label: Werkwijze (stappen)
+        type: object
+        fields:
+          - { name: script, label: Sierlijke regel, type: string }
+          - { name: title, label: Titel, type: string }
+          - name: items
+            label: Stappen
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {title}"
+            fields:
+              - { name: title, label: Stap, type: string }
+              - { name: text, label: Uitleg, type: text }
+
+      - name: reviews
+        label: Reviews van bruidsparen
+        type: object
+        description: "Het blok verschijnt vanzelf op de site zodra er minstens één review is."
+        fields:
+          - { name: script, label: Sierlijke regel, type: string }
+          - { name: title, label: Titel, type: string }
+          - name: items
+            label: Reviews
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{names}"
+            fields:
+              - { name: quote, label: Wat ze zeiden, type: text }
+              - { name: names, label: Namen, type: string, description: "Bijv. Sanne & Tom" }
+              - { name: detail, label: Extra (optioneel), type: string, description: "Bijv. Trouwen in Utrecht, juni 2026" }
+
+      - name: instagram
+        label: Instagram-blok
+        type: object
+        fields:
+          - { name: script, label: Sierlijke regel, type: string }
+          - { name: title, label: Titel, type: string }
+          - { name: handle, label: Instagram-naam (zonder @), type: string }
+
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: script, label: Sierlijke regel, type: string }
+          - { name: title, label: Titel, type: string }
+          - { name: intro, label: Introtekst, type: text }
+          - { name: email, label: E-mailadres, type: string, description: "Berichten uit het formulier gaan naar dit adres. Na wijzigen moet het nieuwe adres één keer bevestigd worden via een mail van FormSubmit." }
+          - { name: phone, label: Telefoonnummer, type: string, description: "Ook gebruikt voor de WhatsApp-knop." }
+          - { name: whatsapp_button, label: Tekst WhatsApp-knop, type: string }
+          - { name: form_options, label: Keuzes bij 'Waarvoor', type: string, list: true }
+          - { name: thanks_title, label: Bedankt-titel, type: string }
+          - { name: thanks_text, label: Bedankt-tekst, type: string }
+
+      - name: footer
+        label: Onderaan
+        type: object
+        fields:
+          - { name: name, label: Naam, type: string }
+          - { name: instagram_extra, label: Tweede Instagram (zonder @), type: string }
+
+      - name: seo
+        label: Google en delen (SEO)
+        type: object
+        fields:
+          - { name: title, label: Titel in Google, type: string, description: "Liefst onder 65 tekens; noem Utrecht en wat je doet." }
+          - { name: description, label: Omschrijving in Google, type: text, description: "Liefst 120 tot 160 tekens." }
+          - { name: share_description, label: Tekst bij delen via WhatsApp/socials, type: string }
