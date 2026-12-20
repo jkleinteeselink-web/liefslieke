@@ -37,7 +37,7 @@ content:
                 summary: "{title}"
             fields:
               - { name: title, label: Naam dienst, type: string }
-              - { name: text, label: Omschrijving, type: text }
+              - { name: text, label: Omschrijving, type: text, description: "Een witregel (twee keer Enter) maakt een nieuwe alinea." }
 
       - name: about
         label: Over mij
@@ -64,7 +64,7 @@ content:
                 summary: "{index}. {title}"
             fields:
               - { name: title, label: Stap, type: string }
-              - { name: text, label: Uitleg, type: text }
+              - { name: text, label: Uitleg, type: text, description: "Een witregel (twee keer Enter) maakt een nieuwe alinea." }
 
       - name: reviews
         label: Reviews van bruidsparen
@@ -121,3 +121,69 @@ content:
           - { name: title, label: Titel in Google, type: string, description: "Liefst onder 65 tekens; noem Utrecht en wat je doet." }
           - { name: description, label: Omschrijving in Google, type: text, description: "Liefst 120 tot 160 tekens." }
           - { name: share_description, label: Tekst bij delen via WhatsApp/socials, type: string }
+
+  - name: investering
+    label: Investering (prijzen)
+    type: file
+    path: content/investering.json
+    fields:
+      - { name: script, label: Sierlijke regel, type: string }
+      - { name: title, label: Titel, type: string }
+      - { name: intro, label: Introtekst, type: text }
+      - name: items
+        label: Pakketten
+        type: object
+        description: "Het blok verschijnt pas op de site zodra minstens één pakket een prijs heeft. Zonder prijs staat er 'op aanvraag'."
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: title, label: Naam pakket, type: string }
+          - { name: subtitle, label: Korte omschrijving, type: string }
+          - { name: price, label: Prijs, type: string, description: "Bijv. € 895 of vanaf € 495. Leeg laten = op aanvraag." }
+          - { name: includes, label: Wat zit erbij, type: string, list: true }
+          - { name: highlight, label: Uitlichten (donkere kaart), type: boolean }
+      - { name: highlight_label, label: Label boven uitgelicht pakket, type: string }
+      - { name: button, label: Tekst knop, type: string }
+      - { name: footnote, label: Kleine tekst onder de pakketten, type: text }
+
+  - name: beelden
+    label: Video en sfeerbeelden
+    type: file
+    path: content/beelden.json
+    fields:
+      - { name: script, label: Sierlijke regel, type: string }
+      - { name: title, label: Titel, type: string }
+      - { name: intro, label: Introtekst, type: text }
+      - { name: video_url, label: Link naar video (YouTube of Vimeo), type: string, description: "Plak de link van je video, bijv. https://youtu.be/... Het blok verschijnt zodra er een video of foto is." }
+      - { name: video_title, label: Titel op de video, type: string }
+      - name: photos
+        label: Foto's
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{alt}"
+        fields:
+          - { name: image, label: Foto, type: image, description: "Liefst niet groter dan 1 à 2 MB. Staande foto's werken het best." }
+          - { name: alt, label: Omschrijving foto (voor Google en slechtzienden), type: string }
+          - { name: caption, label: Onderschrift (optioneel), type: string }
+
+  - name: faq
+    label: Veelgestelde vragen
+    type: file
+    path: content/faq.json
+    fields:
+      - { name: script, label: Sierlijke regel, type: string }
+      - { name: title, label: Titel, type: string }
+      - name: items
+        label: Vragen
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{question}"
+        fields:
+          - { name: question, label: Vraag, type: string }
+          - { name: answer, label: Antwoord, type: text, description: "Een witregel (twee keer Enter) maakt een nieuwe alinea." }
