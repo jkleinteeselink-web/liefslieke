@@ -1,0 +1,56 @@
+{
+  "script": "investering",
+  "title": "Wat kost een ceremonie?",
+  "intro": "Elke ceremonie is persoonlijk en op maat geschreven. Hieronder zie je wat je van mij kunt verwachten en wat het kost.",
+  "highlight_label": "Meest gekozen",
+  "button": "Vraag vrijblijvend aan",
+  "footnote": "Alle bedragen zijn inclusief btw. Heb je een andere wens of vraag? Neem gerust contact op, dan maken we een voorstel op maat.",
+  "items": [
+    {
+      "title": "Ceremonie",
+      "subtitle": "Een persoonlijke trouwceremonie, ceremonieel",
+      "price": "",
+      "highlight": false,
+      "includes": [
+        "Vrijblijvende kennismaking",
+        "Vragenlijst en voorbereidend gesprek",
+        "Persoonlijke ceremonie op maat geschreven",
+        "Hulp bij het schrijven van jullie geloften",
+        "De trouwspeech als aandenken"
+      ]
+    },
+    {
+      "title": "Ceremonie + wettelijk",
+      "subtitle": "Persoonlijke ceremonie én officieel getrouwd",
+      "price": "",
+      "highlight": true,
+      "includes": [
+        "Alles uit het pakket Ceremonie",
+        "Wettelijke huwelijksvoltrekking binnen de ceremonie",
+        "Hulp bij de benoeming en beëdiging via de gemeente"
+      ]
+    },
+    {
+      "title": "Ceremoniespreker",
+      "subtitle": "Geloften vernieuwen, jubileum of ander bijzonder moment",
+      "price": "",
+      "highlight": false,
+      "includes": [
+        "Vrijblijvende kennismaking",
+        "Voorbereidend gesprek",
+        "Persoonlijke speech op maat"
+      ]
+    },
+    {
+      "title": "Dagvoorzitter",
+      "subtitle": "Congressen, evenementen en bijeenkomsten",
+      "price": "",
+      "highlight": false,
+      "includes": [
+        "Voorbereiding met organisatie en sprekers",
+        "Leiden van programma en gesprekken",
+        "Afstemming op jullie doelgroep en thema"
+      ]
+    }
+  ]
+}
